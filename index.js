@@ -38,7 +38,18 @@ closeButtons.forEach((btn) => {
           $('#comment-input').val(''); // 入力欄を空にする
         }
       });
-     
+
+　// 各ポップアップごとにコメント送信処理
+$('.comment-submit').on('click', function () {
+  const input = $(this).siblings('.comment-input'); // 同じpopup内のinput
+  const comment = input.val().trim();
+
+  if (comment !== '') {
+    const commentArea = $(this).closest('.popup-content').find('.comment-area');
+    commentArea.append($('<p>').text(comment)); // 安全なテキスト追加
+    input.val(''); // 入力欄を空に
+  }
 });
 
+});
 
